@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://johnchege00.github.io/Esther-ntinyari-polaroid-/sitemap.xml
