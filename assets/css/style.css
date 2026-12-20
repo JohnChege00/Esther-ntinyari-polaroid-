@@ -72,3 +72,17 @@
  .polaroid-hero{width:82%}
  .scribble{display:none}
 }
+
+/* Hero card lettering and gallery photo preview */
+.polaroid-hero{position:relative;z-index:1}
+.polaroid-hero>p{position:relative;z-index:2;line-height:1.35;padding:0 8px}
+.scribble{right:-9%;bottom:2%;max-width:105px;text-align:center;z-index:3;pointer-events:none}
+.gallery-photo{cursor:zoom-in}
+.gallery-photo:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.gallery-lightbox{position:fixed;inset:0;border:0;padding:24px;background:rgba(18,15,13,.94);color:#fff;width:min(94vw,1100px);height:min(94dvh,900px);max-width:none;max-height:none;overflow:hidden;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.gallery-lightbox[open]{display:flex}
+.gallery-lightbox::backdrop{background:rgba(18,15,13,.88)}
+.lightbox-image{display:block;max-width:100%;max-height:calc(100% - 48px);width:auto;height:auto;object-fit:contain}
+.lightbox-caption{margin:0;text-align:center;font:italic 16px "Playfair Display",serif;color:#fff}
+.lightbox-close{position:absolute;top:12px;right:14px;width:44px;height:44px;border:1px solid rgba(255,255,255,.65);border-radius:50%;background:rgba(0,0,0,.35);color:#fff;font-size:30px;line-height:1;cursor:pointer;z-index:2}
+@media(max-width:560px){.scribble{display:none}.gallery-lightbox{padding:54px 12px 20px;width:100vw;height:100dvh}.lightbox-image{max-width:100%;max-height:calc(100% - 45px)}.lightbox-close{top:12px;right:12px}}
