@@ -44,3 +44,6 @@
 @media(max-width:850px){.welcome{grid-template-columns:1fr 1fr}.welcome>p{grid-column:1/-1}.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.polaroid-hero{width:90%}}
 @media(max-width:560px){.welcome{grid-template-columns:1fr;gap:22px}.welcome-image{width:78%;justify-self:center}.welcome>p{grid-column:auto}.quote-photos{gap:8px;margin-top:22px}.quote-photos img{height:125px}.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 14px}.photo-card{padding:8px 8px 19px}.photo-card figcaption{font-size:13px;min-height:34px}.story-image{height:210px}.story-card .story-date,.story-card h2,.story-card p{margin-left:22px;margin-right:22px}.about-portrait,.contact-portrait{max-height:390px}.collection-card h3{font-size:17px;min-height:2.4em}.collection-card>span{font-size:9px}.mini-frame{padding:7px 7px 22px}.polaroid-hero{width:94%;padding:9px 9px 29px}}
 @media(prefers-reduced-motion:reduce){.polaroid-hero .photo-space img,.mini-frame .photo-space img{transition:none}}
+
+.note-photo{display:block;width:100%;height:220px;object-fit:cover;margin:0 0 25px}
+@media(max-width:560px){.note-photo{height:190px}}
