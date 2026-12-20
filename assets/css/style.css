@@ -115,3 +115,10 @@
 .lightbox-image{display:block;max-width:100%;max-height:calc(100% - 58px);width:auto;height:auto;object-fit:contain}
 .lightbox-caption{margin:0;text-align:center;font:italic 16px "Playfair Display",serif;color:#fff}
 .lightbox-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border:1px solid rgba(255,255,255,.65);border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:30px;line-height:1;cursor:pointer;z-index:2}
+
+.footer-social-links,.page-share{padding:18px 6.5%;display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line)}
+.footer-social-links a,.page-share a,.page-share button{font:inherit;font-size:10px;color:var(--muted);background:transparent;border:0;padding:5px 0;cursor:pointer}
+.footer-social-links a:hover,.page-share a:hover,.page-share button:hover{color:var(--accent)}
+.footer-social-links a{letter-spacing:.08em}
+.page-share>span{font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-right:5px}
+@media(max-width:560px){.footer-social-links,.page-share{padding:16px 6%;gap:15px}.page-share>span{width:100%;}}
