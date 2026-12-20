@@ -17,3 +17,30 @@
 .photo-card{max-width:100%}
 .collection-card .photo-space img{display:block;width:100%;height:100%;min-height:100%;object-fit:cover;object-position:center}
 @media(max-width:560px){.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 16px}.photo-card{padding:8px 8px 20px}.photo-card figcaption{font-size:14px}}
+
+.welcome{grid-template-columns:.8fr 1fr 1fr;gap:5%;align-items:center}
+.welcome-image{margin:0;background:#fffdf8;padding:9px 9px 28px;box-shadow:var(--shadow);transform:rotate(-2deg)}
+.welcome-image img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.quote-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:760px;margin:30px auto 0}
+.quote-photos img{width:100%;height:180px;object-fit:cover;display:block}
+.story-card{padding:0 0 30px;overflow:hidden}
+.story-card .story-date,.story-card h2,.story-card p{display:block;margin-left:30px;margin-right:30px}
+.story-image{width:100%;height:250px;display:block;object-fit:cover;margin-bottom:26px}
+.about-feature,.contact-feature{min-width:0}
+.about-portrait,.contact-portrait{width:100%;max-height:480px;aspect-ratio:4/5;object-fit:cover;display:block;margin:0 0 28px;box-shadow:var(--shadow)}
+.photo-card .photo-space{aspect-ratio:4/5!important;min-height:0}
+.photo-card .photo-space img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-card figcaption{display:block;min-height:34px;line-height:1.35;padding:0 5px;overflow-wrap:anywhere}
+.polaroid-hero .photo-space img,.mini-frame .photo-space img{transition:opacity .45s ease}
+.polaroid-hero .photo-space img.is-changing,.mini-frame .photo-space img.is-changing{opacity:.12}
+.polaroid-hero .photo-space{aspect-ratio:4/5}
+.polaroid-hero{width:min(88%,460px);padding:15px 15px 48px}
+.mini-frame{padding:10px 10px 30px}
+.mini-frame .photo-space{aspect-ratio:4/5;overflow:hidden}
+.mini-frame>p{line-height:1.4;min-height:22px;white-space:normal;overflow-wrap:anywhere}
+.collection-card h3{line-height:1.2;min-height:2.4em;margin:20px 0 8px;overflow-wrap:anywhere}
+.collection-card>span{display:block;line-height:1.5;min-height:1.5em}
+.photo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:42px 32px}
+@media(max-width:850px){.welcome{grid-template-columns:1fr 1fr}.welcome>p{grid-column:1/-1}.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.polaroid-hero{width:90%}}
+@media(max-width:560px){.welcome{grid-template-columns:1fr;gap:22px}.welcome-image{width:78%;justify-self:center}.welcome>p{grid-column:auto}.quote-photos{gap:8px;margin-top:22px}.quote-photos img{height:125px}.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 14px}.photo-card{padding:8px 8px 19px}.photo-card figcaption{font-size:13px;min-height:34px}.story-image{height:210px}.story-card .story-date,.story-card h2,.story-card p{margin-left:22px;margin-right:22px}.about-portrait,.contact-portrait{max-height:390px}.collection-card h3{font-size:17px;min-height:2.4em}.collection-card>span{font-size:9px}.mini-frame{padding:7px 7px 22px}.polaroid-hero{width:94%;padding:9px 9px 29px}}
+@media(prefers-reduced-motion:reduce){.polaroid-hero .photo-space img,.mini-frame .photo-space img{transition:none}}
