@@ -105,6 +105,15 @@
     const profiles=[['Instagram','https://www.instagram.com/its_nyarii/'],['TikTok','https://www.tiktok.com/@esther_miriti04'],['Facebook','https://www.facebook.com/_Esther%C2%A0miriti']];
     profiles.forEach(([label,url])=>{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;a.setAttribute('aria-label',label+' profile');socials.append(a);});
     footer.append(socials);
+    let network=footer.querySelector('.site-network,.portfolio-network');
+    if(!network){
+      network=document.createElement('nav');
+      network.className='site-network';
+      network.setAttribute('aria-label',"Esther's websites");
+      const heading=document.createElement('span');heading.textContent="EXPLORE ESTHER'S WORK";network.append(heading);
+      [['Modelling portfolio','https://johnchege00.github.io/esther-ntinyari/'],['Runway portfolio','https://johnchege00.github.io/esther-ntinyari-runway/']].forEach(([name,url])=>{const a=document.createElement('a');a.href=url;a.textContent=name+' ↗';network.append(a);});
+      footer.append(network);
+    }
     const share=document.createElement('div');
     share.className='page-share';
     share.setAttribute('aria-label','Share this page');
