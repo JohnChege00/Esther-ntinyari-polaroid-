@@ -1,1 +1,99 @@
-(()=>{const root=document.documentElement;const themeButton=document.querySelector('.theme-toggle');const menuButton=document.querySelector('.menu-toggle');const nav=document.querySelector('.primary-nav');const saved=localStorage.getItem('esther-diary-theme');if(saved==='dark')root.dataset.theme='dark';if(themeButton){const update=()=>themeButton.setAttribute('aria-label',root.dataset.theme==='dark'?'Switch to light theme':'Switch to dark theme');update();themeButton.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem('esther-diary-theme',root.dataset.theme);update()})}if(menuButton&&nav){menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation');nav.classList.toggle('is-open',open)});nav.addEventListener('click',e=>{if(e.target.closest('a')){menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Open navigation');nav.classList.remove('is-open')}});window.addEventListener('resize',()=>{if(window.innerWidth>850){menuButton.setAttribute('aria-expanded','false');nav.classList.remove('is-open')}})}document.querySelectorAll('[data-year]').forEach(el=>el.textContent=new Date().getFullYear());const slideshows=document.querySelectorAll('.polaroid-hero [data-slideshow]');slideshows.forEach(space=>{const image=space.querySelector('img');const sources=(space.dataset.slideshow||'').split('|').filter(Boolean);if(!image||sources.length<2||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;let index=0;window.setInterval(()=>{image.classList.add('is-changing');window.setTimeout(()=>{index=(index+1)%sources.length;image.src=sources[index];image.classList.remove('is-changing')},450)},4200)});const lightbox=document.querySelector('#gallery-lightbox');if(lightbox){const preview=lightbox.querySelector('.lightbox-image');const caption=lightbox.querySelector('.lightbox-caption');const close=()=>lightbox.close();const openPhoto=img=>{preview.src=img.currentSrc||img.src;preview.alt=img.alt||'Gallery photograph';caption.textContent=img.closest('.photo-card')?.querySelector('figcaption')?.textContent||img.alt||'';lightbox.showModal()};document.querySelectorAll('.gallery-photo').forEach(img=>{img.addEventListener('click',()=>openPhoto(img));img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPhoto(img)}})});lightbox.querySelector('.lightbox-close')?.addEventListener('click',close);lightbox.addEventListener('click',e=>{if(e.target===lightbox)close()})};const filters=document.querySelectorAll('[data-filter]');const cards=document.querySelectorAll('[data-category]');filters.forEach(btn=>btn.addEventListener('click',()=>{filters.forEach(item=>item.setAttribute('aria-pressed','false'));btn.setAttribute('aria-pressed','true');const filter=btn.dataset.filter;cards.forEach(card=>card.hidden=filter!=='all'&&card.dataset.category!==filter)}))})();
+(()=> {
+  const root=document.documentElement;
+  const themeButton=document.querySelector('.theme-toggle');
+  const menuButton=document.querySelector('.menu-toggle');
+  const nav=document.querySelector('.primary-nav');
+  const saved=localStorage.getItem('esther-diary-theme');
+  if(saved==='dark')root.dataset.theme='dark';
+  if(themeButton){
+    const update=()=>themeButton.setAttribute('aria-label',root.dataset.theme==='dark'?'Switch to light theme':'Switch to dark theme');
+    update();
+    themeButton.addEventListener('click',()=>{
+      root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+      localStorage.setItem('esther-diary-theme',root.dataset.theme);
+      update();
+    });
+  }
+  if(menuButton&&nav){
+    menuButton.addEventListener('click',()=>{
+      const open=menuButton.getAttribute('aria-expanded')!=='true';
+      menuButton.setAttribute('aria-expanded',String(open));
+      menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+      nav.classList.toggle('is-open',open);
+    });
+    nav.addEventListener('click',e=>{
+      if(e.target.closest('a')){
+        menuButton.setAttribute('aria-expanded','false');
+        menuButton.setAttribute('aria-label','Open navigation');
+        nav.classList.remove('is-open');
+      }
+    });
+    window.addEventListener('resize',()=>{
+      if(window.innerWidth>850){
+        menuButton.setAttribute('aria-expanded','false');
+        nav.classList.remove('is-open');
+      }
+    });
+  }
+  document.querySelectorAll('[data-year]').forEach(el=>el.textContent=new Date().getFullYear());
+  document.querySelectorAll('.polaroid-hero [data-slideshow]').forEach(space=>{
+    const image=space.querySelector('img');
+    const sources=(space.dataset.slideshow||'').split('|').filter(Boolean);
+    if(!image||sources.length<2||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    let index=0;
+    window.setInterval(()=>{
+      image.classList.add('is-changing');
+      window.setTimeout(()=>{
+        index=(index+1)%sources.length;
+        image.src=sources[index];
+        image.classList.remove('is-changing');
+      },450);
+    },4200);
+  });
+  let lightbox=document.querySelector('#gallery-lightbox');
+  if(!lightbox){
+    lightbox=document.createElement('dialog');
+    lightbox.id='gallery-lightbox';
+    lightbox.className='gallery-lightbox';
+    lightbox.setAttribute('aria-label','Photograph preview');
+    lightbox.innerHTML='<button class="lightbox-close" type="button" aria-label="Close photograph">×</button><img class="lightbox-image" alt=""><p class="lightbox-caption"></p>';
+    document.body.append(lightbox);
+  }
+  const preview=lightbox.querySelector('.lightbox-image');
+  const caption=lightbox.querySelector('.lightbox-caption');
+  const openPhoto=img=>{
+    preview.src=img.currentSrc||img.src;
+    preview.alt=img.alt||'Portfolio photograph';
+    caption.textContent=img.closest('figure')?.querySelector('figcaption')?.textContent||img.alt||'';
+    lightbox.showModal();
+  };
+  document.querySelectorAll('main img').forEach(img=>{
+    if(img.classList.contains('lightbox-image'))return;
+    img.tabIndex=0;
+    img.setAttribute('role','button');
+    img.setAttribute('aria-label','View photograph: '+(img.alt||'Portfolio photograph'));
+    img.classList.add('gallery-photo');
+  });
+  document.addEventListener('click',e=>{
+    const img=e.target.closest('main img.gallery-photo');
+    if(!img)return;
+    e.preventDefault();
+    openPhoto(img);
+  });
+  document.addEventListener('keydown',e=>{
+    const img=e.target.closest?.('main img.gallery-photo');
+    if(!img||(e.key!=='Enter'&&e.key!==' '))return;
+    e.preventDefault();
+    openPhoto(img);
+  });
+  lightbox.querySelector('.lightbox-close')?.addEventListener('click',()=>lightbox.close());
+  lightbox.addEventListener('click',e=>{if(e.target===lightbox)lightbox.close();});
+  const filters=document.querySelectorAll('[data-filter]');
+  const cards=document.querySelectorAll('[data-category]');
+  filters.forEach(btn=>btn.addEventListener('click',()=>{
+    filters.forEach(item=>item.setAttribute('aria-pressed','false'));
+    btn.setAttribute('aria-pressed','true');
+    const filter=btn.dataset.filter;
+    cards.forEach(card=>card.hidden=filter!=='all'&&card.dataset.category!==filter);
+  }));
+})();
