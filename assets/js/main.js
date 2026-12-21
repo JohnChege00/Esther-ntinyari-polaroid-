@@ -157,4 +157,19 @@
     if (!network.closest("footer")) network.remove();
   });
 
+
+  const portfolioNetworks = Array.from(document.querySelectorAll(".portfolio-network, .site-network"));
+  const footerNetwork = portfolioNetworks.find((network) => network.closest(".site-footer, .page-footer, footer"));
+  portfolioNetworks.forEach((network) => {
+    if (network !== footerNetwork) network.remove();
+  });
+  if (footerNetwork) {
+    const seenPortfolioUrls = new Set();
+    footerNetwork.querySelectorAll("a").forEach((link) => {
+      const url = link.href.replace(/\/$/, "");
+      if (seenPortfolioUrls.has(url)) link.remove();
+      else seenPortfolioUrls.add(url);
+    });
+  }
+
 })();
