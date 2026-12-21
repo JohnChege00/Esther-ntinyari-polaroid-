@@ -136,5 +136,25 @@
     }
   }
 
+  document.querySelectorAll("footer").forEach((footer) => {
+    const networks = Array.from(footer.querySelectorAll(".portfolio-network, .site-network"));
+    const network = networks.shift();
+    networks.forEach((duplicate) => duplicate.remove());
+    if (network) {
+      const seen = new Set();
+      network.querySelectorAll("a").forEach((link) => {
+        const href = link.href;
+        if (seen.has(href)) link.remove();
+        else seen.add(href);
+      });
+      const headings = network.querySelectorAll("span");
+      headings.forEach((heading, index) => {
+        if (index > 0) heading.remove();
+      });
+    }
+  });
+  document.querySelectorAll(".portfolio-network, .site-network").forEach((network) => {
+    if (!network.closest("footer")) network.remove();
+  });
 
 })();
